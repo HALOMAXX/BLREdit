@@ -64,8 +64,8 @@ public sealed class BLRServer : INotifyPropertyChanged
     [JsonIgnore] public UIBool IsHealthy { get; } = new(false);
     [JsonIgnore] public int MaxPlayers { get { if (ServerInfo?.IsOnline ?? false) { return ServerInfo.MaxPlayers; } else { return -1; } } }
 
-    [JsonIgnore] private int favourite = 0;
-    public int Favourite { get { return favourite; } set { favourite = value; OnPropertyChanged(); } }
+    [JsonIgnore] private int favorite = 0;
+    public int Favorite { get { return favorite; } set { favorite = value; OnPropertyChanged(); } }
 
     [JsonIgnore] private string id = string.Empty;
     public string ID { get { return id; } set { id = value; OnPropertyChanged(); } }

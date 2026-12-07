@@ -109,7 +109,7 @@ public sealed class ShareableLoadout : IBLRLoadout
     {
         var loadout = new BLREditLoadout(profile);
         loadout.SetLoadout(this, true);
-        loadout.Read();
+        loadout.ReadFromBackingStructure();
         loadout.CalculateStats();
         return loadout;
     }

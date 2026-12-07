@@ -9,10 +9,8 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
-using System.Windows.Media;
 
 using static BLREdit.API.Utils.HelperFunctions;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
 
 namespace BLREdit.UI.Views;
 
@@ -32,12 +30,12 @@ public sealed class BLREditLoadout : INotifyPropertyChanged
     private bool isChanged;
     
     private string name = "";
-    public string Name { get { return name; } set { name = value; WriteToBackingStructure(); } }
+    public string Name { get { return name; } set { name = value; } } // WriteToBackinStructure();
     [JsonIgnore] public bool IsChanged { get { return isChanged; } set { isChanged = value; OnPropertyChanged(); } }
 
     private void ItemChanged([CallerMemberName] string? propertyName = null)
     {
-        if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.WriteLoadout)) WriteToBackingStructure();
+        //if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.WriteLoadout)) WriteToBackingStructure();
         if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Calculate)) CalculateStats();
         if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Update)) OnPropertyChanged(propertyName);
         if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Update)) IsChanged = true;
@@ -445,6 +443,11 @@ public sealed class BLREditLoadout : INotifyPropertyChanged
         Profile = profile;
         Primary = new(true, this);
         Secondary = new(false, this);
+        IsFemale.PropertyChanged += GenderHasChanged;
+    }
+
+    private void GenderHasChanged(object sender, PropertyChangedEventArgs args) {
+        ItemChanged();
     }
 
     #region Properties
@@ -824,19 +827,17 @@ public sealed class BLREditLoadout : INotifyPropertyChanged
     {
         if (sender != this)
         {
-            Read();
+            ReadFromBackingStructure();
         }
     }
 
-    public void Read()
+    public void ReadFromBackingStructure()
     {
-        if (UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.ReadLoadout)) return;
         _loadout?.Read(this);
     }
 
     public void WriteToBackingStructure() 
     {
-        if (UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.WriteLoadout)) return;
         _loadout?.Write(this);
     }
 

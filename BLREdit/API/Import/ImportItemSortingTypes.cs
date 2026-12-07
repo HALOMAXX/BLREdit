@@ -99,6 +99,6 @@ public enum ImportAvatarSortingType
 
 public enum ServerSortingType
 {
-    Favourite_PlayerCount,
-    PlayerCount_Favourite,
+    Favorite_PlayerCount,
+    PlayerCount_Favorite,
 }

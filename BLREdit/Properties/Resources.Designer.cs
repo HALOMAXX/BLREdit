@@ -340,11 +340,11 @@ namespace BLREdit.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Favourite / PlayerCount.
+        ///   Looks up a localized string similar to Favorite / PlayerCount.
         /// </summary>
-        public static string enum_Favourite_PlayerCount {
+        public static string enum_Favorite_PlayerCount {
             get {
-                return ResourceManager.GetString("enum_Favourite_PlayerCount", resourceCulture);
+                return ResourceManager.GetString("enum_Favorite_PlayerCount", resourceCulture);
             }
         }
         
@@ -493,11 +493,11 @@ namespace BLREdit.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to PlayerCount / Favourite.
+        ///   Looks up a localized string similar to PlayerCount / Favorite.
         /// </summary>
-        public static string enum_PlayerCount_Favourite {
+        public static string enum_PlayerCount_Favorite {
             get {
-                return ResourceManager.GetString("enum_PlayerCount_Favourite", resourceCulture);
+                return ResourceManager.GetString("enum_PlayerCount_Favorite", resourceCulture);
             }
         }
         

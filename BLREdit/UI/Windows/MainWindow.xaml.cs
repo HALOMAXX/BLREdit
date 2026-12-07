@@ -256,7 +256,8 @@ public sealed partial class MainWindow : Window
             if (order.Child is Image mage2) image = mage2;
         }
 
-        if (image is null || border is null) { LoggingSystem.LogWithSourceInfo("Failed to acquire Image and Border for DataContext/ItemList Lookup"); return; }
+        if (image is null || border is null) 
+        { LoggingSystem.LogWithSourceInfo("Failed to acquire Image and Border for DataContext/ItemList Lookup"); return; }
 
         if (e.ChangedButton == MouseButton.Left) {
             if (WasLastImageScopePreview) {

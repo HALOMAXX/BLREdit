@@ -37,7 +37,7 @@ public partial class ServerListControl : UserControl
         DataContext = new ServerListView();
     }
 
-    public void RefreshList(object sender, EventArgs e) {
+    public void RefreshList(object sender, EventArgs e) { //TODO: This got never hit for some reason!!!!
         if (CollectionViewSource.GetDefaultView(ServerListView.ItemsSource) is CollectionView view)
         {
             view.Refresh();
@@ -75,11 +75,18 @@ public partial class ServerListControl : UserControl
         if (CollectionViewSource.GetDefaultView(ServerListView.ItemsSource) is CollectionView view && DataContext is ServerListView mv)
         {
             view.SortDescriptions.Clear();
-            var props = Enum.GetName(typeof(ServerSortingType), Enum.GetValues(typeof(ServerSortingType)).GetValue(ServerSortCombobox.SelectedIndex)).Split('_');
-            if (props.Length > 1)
-            {
-                view.SortDescriptions.Add(new SortDescription(props[0], mv.ServerListSortingDirection));
-                view.SortDescriptions.Add(new SortDescription(props[1], mv.ServerListSortingDirection));
+            var serverSortingType = Enum.GetValues(typeof(ServerSortingType)).GetValue(ServerSortCombobox.SelectedIndex);
+
+
+            switch(serverSortingType) {
+                case ServerSortingType.Favorite_PlayerCount:
+					view.SortDescriptions.Add(new SortDescription("Favorite", mv.ServerListSortingDirection));
+					view.SortDescriptions.Add(new SortDescription("PlayerCount", mv.ServerListSortingDirection));
+					break;
+                case ServerSortingType.PlayerCount_Favorite:
+					view.SortDescriptions.Add(new SortDescription("PlayerCount", mv.ServerListSortingDirection));
+					view.SortDescriptions.Add(new SortDescription("Favorite", mv.ServerListSortingDirection));
+					break;
             }
         }
     }

@@ -30,9 +30,12 @@ namespace BLREdit.UI.Controls
         static List<ServerControl> ServerControlList { get; } = [];
 
         static bool isPaused = false;
+        private static bool isStaticInit = false;
 
         private static void InitStaticComponents()
         {
+            if(isStaticInit) { return; }
+            isStaticInit = true;
             var animation = new DoubleAnimationUsingKeyFrames()
             {
                 RepeatBehavior = RepeatBehavior.Forever,
