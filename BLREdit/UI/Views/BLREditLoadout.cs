@@ -30,16 +30,17 @@ public sealed class BLREditLoadout : INotifyPropertyChanged
     private bool isChanged;
     
     private string name = "";
-    public string Name { get { return name; } set { name = value; } } // WriteToBackinStructure();
+    public string Name { get { return name; } set { name = value; } }
     [JsonIgnore] public bool IsChanged { get { return isChanged; } set { isChanged = value; OnPropertyChanged(); } }
 
     private void ItemChanged([CallerMemberName] string? propertyName = null)
     {
-        //if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.WriteLoadout)) WriteToBackingStructure();
         if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Calculate)) CalculateStats();
-        if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Update)) OnPropertyChanged(propertyName);
-        if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Update)) IsChanged = true;
-        if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Update)) OnPropertyChanged(nameof(LoadoutReport));
+        if(!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.Update)) {
+            OnPropertyChanged(propertyName);
+            IsChanged = true;
+            OnPropertyChanged(nameof(LoadoutReport));
+        }
     }
     #endregion Event
 

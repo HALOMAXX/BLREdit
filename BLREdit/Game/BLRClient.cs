@@ -37,7 +37,7 @@ public sealed class BLRClient : INotifyPropertyChanged
     }
     #endregion Events
     private bool hasBeenValidated;
-    public UIBool Validate { get; set; } = new UIBool(true);
+    [JsonIgnore]public UIBool Validate { get; } = new UIBool(true);
     public string ConfigName { get; set; } = "default";
 
     [JsonIgnore] public static readonly BLRServer LocalHost = new();
@@ -95,7 +95,7 @@ public sealed class BLRClient : INotifyPropertyChanged
     }
 
     private string? _basePath;
-    public string? BasePath { get { _basePath ??= GetBasePath(); return _basePath; } }
+    [JsonIgnore]public string? BasePath { get { _basePath ??= GetBasePath(); return _basePath; } }
 
     [JsonIgnore] private FileInfo? _DINPUT8;
     [JsonIgnore] public FileInfo DINPUT8 { get { _DINPUT8 ??= new($"{Path.GetDirectoryName(OriginalPath)}\\DINPUT8.dll"); return _DINPUT8; } }
@@ -108,14 +108,11 @@ public sealed class BLRClient : INotifyPropertyChanged
     public DateTime? SDKVersionDate { get; set; }
 
     private string? _logsPath;
-    public string LogsPath { get { _logsPath ??= Directory.CreateDirectory($"{BasePath}FoxGame\\Logs\\").FullName; return _logsPath; } set { if (Directory.Exists(value)) _logsPath = value; } }
+    [JsonIgnore]public string LogsPath { get { _logsPath ??= Directory.CreateDirectory($"{BasePath}FoxGame\\Logs\\").FullName; return _logsPath; } set { if (Directory.Exists(value)) _logsPath = value; } }
     private string? _configsPath;
-    public string BLReviveConfigsPath { get { _configsPath ??= Directory.CreateDirectory($"{BasePath}FoxGame\\Config\\BLRevive\\").FullName; return _configsPath; } set { if (Directory.Exists(value)) _configsPath = value; } }
+    [JsonIgnore]public string BLReviveConfigsPath { get { _configsPath ??= Directory.CreateDirectory($"{BasePath}FoxGame\\Config\\BLRevive\\").FullName; return _configsPath; } set { if (Directory.Exists(value)) _configsPath = value; } }
     private string? _modulesPath;
-    public string ModulesPath { get { _modulesPath ??= Directory.CreateDirectory($"{BasePath}Binaries\\Win32\\Modules\\").FullName; return _modulesPath; } set { if (Directory.Exists(value)) _modulesPath = value; } }
-
-    [JsonInclude][System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "Needed for Json Deserilization")]
-    public ObservableCollection<BLRClientPatch> AppliedPatches { get; set; } = [];
+    [JsonIgnore]public string ModulesPath { get { _modulesPath ??= Directory.CreateDirectory($"{BasePath}Binaries\\Win32\\Modules\\").FullName; return _modulesPath; } set { if (Directory.Exists(value)) _modulesPath = value; } }
 
     [JsonInclude][System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "Needed for Json Deserilization")]
     public ObservableCollection<ProxyModule> InstalledModules { get; set; } = [];
