@@ -101,6 +101,8 @@ public sealed class ShareableLoadout : IBLRLoadout
 
         Primary = new(loadout.Primary);
         Secondary = new(loadout.Secondary);
+        Primary.IsPrimary = true;
+        Secondary.IsPrimary = false;
     }
 
     public event EventHandler? WasWrittenTo;
@@ -123,7 +125,9 @@ public sealed class ShareableLoadout : IBLRLoadout
 
     public ShareableLoadout Clone()
     {
-        var clone = new ShareableLoadout()
+		Primary.IsPrimary = true;
+		Secondary.IsPrimary = false;
+		var clone = new ShareableLoadout()
         {
             Name = Name,
             Apply = Apply,
@@ -176,6 +180,8 @@ public sealed class ShareableLoadout : IBLRLoadout
     public void Read(BLREditLoadout loadout)
     {
         if (loadout is null) { LoggingSystem.FatalLog("loadout was null when reading"); return; }
+        Primary.IsPrimary = true;
+        Secondary.IsPrimary = false;
         Primary.Read(loadout.Primary);
         Secondary.Read(loadout.Secondary);
         if (UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.ReadLoadout)) return;
@@ -235,7 +241,9 @@ public sealed class ShareableLoadout : IBLRLoadout
     public void Write(BLREditLoadout loadout)
     {
         if (loadout is null) { LoggingSystem.FatalLog("loadout was null when writing"); return; }
-        Primary.Write(loadout.Primary);
+		Primary.IsPrimary = true;
+		Secondary.IsPrimary = false;
+		Primary.Write(loadout.Primary);
         Secondary.Write(loadout.Secondary);
         if (UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.WriteLoadout)) return;
         LastModified = DateTime.Now;
@@ -294,5 +302,7 @@ public sealed class ShareableLoadout : IBLRLoadout
     {
         Primary.Loadout = this;
         Secondary.Loadout = this;
-    }
+		Primary.IsPrimary = true;
+		Secondary.IsPrimary = false;
+	}
 }
