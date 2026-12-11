@@ -63,15 +63,15 @@
                 <ui:ProfileListControl DataContext="{Binding Path=Loadouts}"/>
             </TabItem>
 
-            <TabItem Name="PlaylistTab" Header="Playlists" >
+            <TabItem Name="PlaylistTab" Header="Create Game" >
                 <ui:PlaylistPreviewListControl DataContext="{Binding Path=Playlists}"/>
             </TabItem>
 
-            <TabItem Name="ServerListTab"  Header="Server List">
+            <TabItem Name="ServerListTab"  Header="Join Server">
                 <ui:ServerListControl x:Name="ServerListView"/>
             </TabItem>
 
-            <TabItem Name="ClientListTab" Header="Client List" DataContext="{Binding Path=GameClients}">
+            <TabItem Name="ClientListTab" Header="Game Clients" DataContext="{Binding Path=GameClients}">
                 <ui:ClientListControl x:Name="ClientListView"/>
             </TabItem>
 

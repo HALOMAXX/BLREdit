@@ -44,6 +44,7 @@ public sealed class BLREditItem : INotifyPropertyChanged
     [JsonIgnore] public string? Category { get; set; }
     public string? DescriptorName { get; set; }
     public string Icon { get; set; } = string.Empty;
+    public string Reticle { get; set; } = string.Empty;
     public string? Name { get; set; }
     public double CP { get; set; }
     public int AmmoType { get; set; } = -1;
@@ -73,6 +74,7 @@ public sealed class BLREditItem : INotifyPropertyChanged
     [JsonIgnore] public FoxIcon? FemaleIcon { get; private set; }
 
     [JsonIgnore] public FoxIcon? ScopePreview { get; private set; }
+    [JsonIgnore] public FoxIcon? ScopeReticle { get; private set; }
     [JsonIgnore]
     public SolidColorBrush ItemBorderBrush {
         get {
@@ -233,6 +235,10 @@ public sealed class BLREditItem : INotifyPropertyChanged
 
     public void LoadImage()
     {
+        if (!string.IsNullOrEmpty(Reticle))
+        {
+            ScopeReticle = new FoxIcon($"Assets\\textures\\{Reticle}.png");
+        }
         if (string.IsNullOrEmpty(Icon)) { return; }
         MaleIcon = new FoxIcon($"Assets\\textures\\{Icon}.png");
         if(Icon.Length > 8) FemaleIcon = new FoxIcon($"Assets\\textures\\{Icon.Insert(Icon.Length - 8, "_Female")}.png");
@@ -257,10 +263,6 @@ public sealed class BLREditItem : INotifyPropertyChanged
                 if (receiverName.Contains("Prestige"))
                 {
                     return Name + " Light Pistol";
-                }
-                else if (receiverName.Contains("Rocket"))
-                {
-                    return "AV Rocket Launcher Scope"; //Not in use anymore as Rocketlaunchers are not selectable anymore
                 }
                 else
                 {

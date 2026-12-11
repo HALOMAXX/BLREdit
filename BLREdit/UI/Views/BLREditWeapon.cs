@@ -5,6 +5,7 @@ using BLREdit.Import;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using System.Reflection;
@@ -322,6 +323,8 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         SetWeapon(weapon, readBackEvent);
         Read();
     }
+
+    private static readonly IFormatProvider IFormatStat = CultureInfo.InvariantCulture;
 
     #region Properties
     public double AccuracyPercentage
@@ -1039,44 +1042,44 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
 
     private void CreateDisplayProperties()
     {
-        DamageDisplay = DamageClose.ToString("0") + " / " + DamageFar.ToString("0");
-        RateOfFireDisplay = ModifiedRateOfFire.ToString("0");
-        AmmoDisplay = FinalAmmoMagazine.ToString("0") + " / " + ModifiedAmmoReserve.ToString("0");
-        ReloadTimeDisplay = ModifiedShortReloadSpeed.ToString("0.00") + 's'; // short reload
-        //SwapDisplay = RawSwapRate.ToString("0.00");
-        SwapDisplay = ModifiedReloadSpeed.ToString("0.00") + 's'; // moved normal reload time to here, since the normal stat is the empty reload
-        AimSpreadDisplay = SpreadWhileADS.ToString("0.00") + '°';
-        HipSpreadDisplay = SpreadWhileStanding.ToString("0.00") + '°';
-        MoveSpreadDisplay = SpreadWhileMoving.ToString("0.00") + '°';
-        HipRecoilDisplay = RecoilHip.ToString("0.00") + '°';
-        AimRecoilDisplay = RecoilZoom.ToString("0.00") + '°';
-        ScopeInTimeDisplay = ModifiedScopeInTime.ToString("0.000") + 's';
-        RangeDisplay = RangeClose.ToString("0.0") + " / " + RangeFar.ToString("0.0") + " / " + RangeTrace.ToString("0");
+        DamageDisplay = DamageClose.ToString("0", IFormatStat) + " / " + DamageFar.ToString("0", IFormatStat);
+        RateOfFireDisplay = ModifiedRateOfFire.ToString("0", IFormatStat);
+        AmmoDisplay = FinalAmmoMagazine.ToString("0", IFormatStat) + " / " + ModifiedAmmoReserve.ToString("0", IFormatStat);
+        ReloadTimeDisplay = ModifiedShortReloadSpeed.ToString("0.00", IFormatStat) + 's'; // short reload
+        //SwapDisplay = RawSwapRate.ToString("0.00", IFormatStat);
+        SwapDisplay = ModifiedReloadSpeed.ToString("0.00", IFormatStat) + 's'; // moved normal reload time to here, since the normal stat is the empty reload
+        AimSpreadDisplay = SpreadWhileADS.ToString("0.00", IFormatStat) + '°';
+        HipSpreadDisplay = SpreadWhileStanding.ToString("0.00", IFormatStat) + '°';
+        MoveSpreadDisplay = SpreadWhileMoving.ToString("0.00", IFormatStat) + '°';
+        HipRecoilDisplay = RecoilHip.ToString("0.00", IFormatStat) + '°';
+        AimRecoilDisplay = RecoilZoom.ToString("0.00", IFormatStat) + '°';
+        ScopeInTimeDisplay = ModifiedScopeInTime.ToString("0.000", IFormatStat) + 's';
+        RangeDisplay = RangeClose.ToString("0.0", IFormatStat) + " / " + RangeFar.ToString("0.0", IFormatStat) + " / " + RangeTrace.ToString("0", IFormatStat);
         if ((Receiver != null) & (Receiver?.UID == 40024)) // special bow case, projectiles do not care about the range stat
         {
             //it's not infinite but it lasts so long that it might as well be
             RangeDisplay = "∞ / ∞ / ∞";
         }
-        RunDisplay = ModifiedRunSpeed.ToString("0");
-        PawnRunDisplay = ModifiedPawnRunSpeed.ToString("0.00");
-        ZoomDisplay = ZoomMagnification.ToString("0.0") + 'x';
+        RunDisplay = ModifiedRunSpeed.ToString("0", IFormatStat);
+        PawnRunDisplay = ModifiedPawnRunSpeed.ToString("0.00", IFormatStat);
+        ZoomDisplay = ZoomMagnification.ToString("0.0", IFormatStat) + 'x';
 
-        FragmentsPerShellDisplay = FragmentsPerShell.ToString("0");
-        ZoomFirerateDisplay = ZoomRateOfFire.ToString("0");
-        SpreadCrouchMultiplierDisplay = SpreadCrouchMultiplier.ToString("0.00");
-        SpreadJumpMultiplierDisplay = SpreadJumpMultiplier.ToString("0.00");
-        SpreadCenterWeightDisplay = SpreadCenterWeight.ToString("0.00");
-        SpreadCenterDisplay = SpreadCenter.ToString("0.00");
-        RecoilVerticalRatioDisplay = VerticalRecoilRatio.ToString("0.00");
-        RecoilRecoveryTimeDisplay = RecoilRecoveryTime.ToString("0.00") + 's';
-        RecoilAccumulationDisplay = RecoilAccumulation.ToString("0.000");
+        FragmentsPerShellDisplay = FragmentsPerShell.ToString("0", IFormatStat);
+        ZoomFirerateDisplay = ZoomRateOfFire.ToString("0", IFormatStat);
+        SpreadCrouchMultiplierDisplay = SpreadCrouchMultiplier.ToString("0.00", IFormatStat);
+        SpreadJumpMultiplierDisplay = SpreadJumpMultiplier.ToString("0.00", IFormatStat);
+        SpreadCenterWeightDisplay = SpreadCenterWeight.ToString("0.00", IFormatStat);
+        SpreadCenterDisplay = SpreadCenter.ToString("0.00", IFormatStat);
+        RecoilVerticalRatioDisplay = VerticalRecoilRatio.ToString("0.00", IFormatStat);
+        RecoilRecoveryTimeDisplay = RecoilRecoveryTime.ToString("0.00", IFormatStat) + 's';
+        RecoilAccumulationDisplay = RecoilAccumulation.ToString("0.000", IFormatStat);
 
-        DamagePercentageDisplay = DamagePercentage.ToString("0") + '%';
-        AccuracyPercentageDisplay = AccuracyPercentage.ToString("0") + '%';
-        RangePercentageDisplay = RangePercentage.ToString("0") + '%';
-        ReloadPercentageDisplay = ReloadSpeedPercentage.ToString("0") + '%';
-        RecoilPercentageDisplay = RecoilPercentage.ToString("0") + '%';
-        RunPercentageDisplay = MovementSpeedPercentage.ToString("0") + '%';
+        DamagePercentageDisplay = DamagePercentage.ToString("0", IFormatStat) + '%';
+        AccuracyPercentageDisplay = AccuracyPercentage.ToString("0", IFormatStat) + '%';
+        RangePercentageDisplay = RangePercentage.ToString("0", IFormatStat) + '%';
+        ReloadPercentageDisplay = ReloadSpeedPercentage.ToString("0", IFormatStat) + '%';
+        RecoilPercentageDisplay = RecoilPercentage.ToString("0", IFormatStat) + '%';
+        RunPercentageDisplay = MovementSpeedPercentage.ToString("0", IFormatStat) + '%';
     }
 
     /// <summary>
@@ -1840,7 +1843,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         BLREditItem? skin = null;
         if (FilteredSkins.Length > 0 && IsPrimary)
         {
-            // Temporarily disabling weapon skin randomization, skins are currently broken and inconvenient to manually remove on each randomization (especially with people not knowing how to begin with)
+            // Temporarily disabling weapon skin randomization, some skins are currently broken and inconvenient to manually remove on each randomization (especially with people not knowing how to begin with)
             // Skins kinda defeat the fun of randomization anyway and have limited choices on most guns so I'm open to it staying like this for now
 
             //skin = FilteredSkins[rng.Next(0, FilteredSkins.Length)];

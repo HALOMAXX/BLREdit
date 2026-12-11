@@ -57,9 +57,9 @@
             <Image Source="{Binding Path=Image.IconFileInfo.FullName}" VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="Uniform" ToolTip="{Binding Path=DisplayTooltip}"/>
         </Border>
 
-        <Grid Width="400" Height="128" Margin="0,240,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
+        <Grid Width="400" Height="128" Margin="0,237,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="54" />
+                <ColumnDefinition Width="55" />
                 <ColumnDefinition Width="60" />
                 <ColumnDefinition Width="68" />
                 <ColumnDefinition Width="50" />
@@ -86,7 +86,7 @@
             <Label Grid.Column="1" Grid.Row="1" Content="{Binding Path=RateOfFireDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
             <Label Grid.Column="2" Grid.Row="1" Content="{x:Static p:Resources.lbl_SpreadHipfire}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}" ToolTip="The gun's base spread."/>
             <Label Grid.Column="3" Grid.Row="1" Content="{Binding Path=HipSpreadDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
-            <Label Grid.Column="4" Grid.Row="1" Content="{x:Static p:Resources.lbl_ScopeInTime}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}" ToolTip="Scope transition time, purely visual and does not affect spread time."/>
+            <Label Grid.Column="4" Grid.Row="1" Content="{x:Static p:Resources.lbl_ScopeInTime}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}" ToolTip="Scope transition time, purely visual and does not affect spread transition."/>
             <Label Grid.Column="5" Grid.Row="1" Content="{Binding Path=ScopeInTimeDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
 
 

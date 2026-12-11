@@ -75,13 +75,21 @@
             </Rectangle.Fill>
         </Rectangle>
 
-        <Grid Height="400" Margin="260,270,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
+        <Grid Height="380" Margin="260,270,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="99" />
                 <ColumnDefinition Width="44" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+
+                <RowDefinition Height="*"/>
+
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
@@ -94,19 +102,33 @@
             <Label Grid.Column="0" Grid.Row="1" Content="{x:Static p:Resources.lbl_HeadArmor}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
             <Label Grid.Column="1" Grid.Row="1" Content="{Binding Path=HeadArmorDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
 
-
             <Label Grid.Column="0" Grid.Row="2" Content="{x:Static p:Resources.lbl_ArmorRun}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
             <Label Grid.Column="1" Grid.Row="2" Content="{Binding Path=RunDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
 
             <Label Grid.Column="0" Grid.Row="3" Content="{x:Static p:Resources.lbl_HRVDuration}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
             <Label Grid.Column="1" Grid.Row="3" Content="{Binding Path=HRVDurationDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
 
-
             <Label Grid.Column="0" Grid.Row="4" Content="{x:Static p:Resources.lbl_HRVRecharge}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
             <Label Grid.Column="1" Grid.Row="4" Content="{Binding Path=HRVRechargeDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
 
             <Label Grid.Column="0" Grid.Row="5" Content="{x:Static p:Resources.lbl_GearSlots}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
             <Label Grid.Column="1" Grid.Row="5" Content="{Binding Path=GearSlotsDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
+
+            
+            <Label Grid.Column="0" Grid.Row="7" Content="{x:Static p:Resources.lbl_ToxicProtCalc}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
+            <Label Grid.Column="1" Grid.Row="7" Content="{Binding Path=ToxicProtCalcDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
+
+            <Label Grid.Column="0" Grid.Row="8" Content="{x:Static p:Resources.lbl_IncendProtCalc}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
+            <Label Grid.Column="1" Grid.Row="8" Content="{Binding Path=IncendProtCalcDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
+
+            <Label Grid.Column="0" Grid.Row="9" Content="{x:Static p:Resources.lbl_ExploProtCalc}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
+            <Label Grid.Column="1" Grid.Row="9" Content="{Binding Path=ExploProtCalcDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
+
+            <Label Grid.Column="0" Grid.Row="10" Content="{x:Static p:Resources.lbl_ElectroProtCalc}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
+            <Label Grid.Column="1" Grid.Row="10" Content="{Binding Path=ElectroProtCalcDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
+
+            <Label Grid.Column="0" Grid.Row="11" Content="{x:Static p:Resources.lbl_MeleeProtCalc}" HorizontalAlignment="Right" Style="{StaticResource DescriptorLabel}"/>
+            <Label Grid.Column="1" Grid.Row="11" Content="{Binding Path=MeleeProtCalcDisplay}" HorizontalAlignment="Left" Style="{StaticResource DisplayLabel}" Margin="-5,0,0,0"/>
         </Grid>
     </Grid>
 </local:EquipmentControl>

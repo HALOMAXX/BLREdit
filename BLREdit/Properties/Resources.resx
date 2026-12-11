@@ -325,10 +325,10 @@
     <value>Depot:</value>
   </data>
   <data name="lbl_ElectroProtection" xml:space="preserve">
-    <value>Electro Prot:</value>
+    <value>Electro:</value>
   </data>
   <data name="lbl_ExplosiveProtection" xml:space="preserve">
-    <value>Explosive Prot:</value>
+    <value>Explosive:</value>
   </data>
   <data name="lbl_FireKeyBind" xml:space="preserve">
     <value>Fire:</value>
@@ -355,13 +355,13 @@
     <value>Recharge:</value>
   </data>
   <data name="lbl_IncendiaryProtection" xml:space="preserve">
-    <value>Incendiary Prot:</value>
+    <value>Incendiary:</value>
   </data>
   <data name="lbl_Infrared" xml:space="preserve">
     <value>Infrared:</value>
   </data>
   <data name="lbl_InfraredProtection" xml:space="preserve">
-    <value>Infrared Prot:</value>
+    <value>Infrared:</value>
   </data>
   <data name="lbl_JumpKeyBind" xml:space="preserve">
     <value>Jump:</value>
@@ -376,7 +376,7 @@
     <value>Melee:</value>
   </data>
   <data name="lbl_MeleeProtection" xml:space="preserve">
-    <value>Melee Prot:</value>
+    <value>Melee:</value>
   </data>
   <data name="lbl_MoveBackwardKeyBind" xml:space="preserve">
     <value>Move Backward:</value>
@@ -535,7 +535,7 @@
     <value>Zoom:</value>
   </data>
   <data name="lbl_ToxicProtection" xml:space="preserve">
-    <value>Toxic Prot:</value>
+    <value>Toxic:</value>
   </data>
   <data name="lbl_UseObjectKeyBind" xml:space="preserve">
     <value>Use Object:</value>
@@ -745,5 +745,20 @@ and might also be still very buggy</value>
   </data>
   <data name="winT_ServerConfigWindow" xml:space="preserve">
     <value>Server Configuration</value>
+  </data>
+  <data name="lbl_ToxicProtCalc" xml:space="preserve">
+    <value>Toxic Prot:</value>
+  </data>
+  <data name="lbl_IncendProtCalc" xml:space="preserve">
+    <value>Incend Prot:</value>
+  </data>
+  <data name="lbl_ExploProtCalc" xml:space="preserve">
+    <value>Explo Prot:</value>
+  </data>
+  <data name="lbl_ElectroProtCalc" xml:space="preserve">
+    <value>Electro Prot:</value>
+  </data>
+  <data name="lbl_MeleeProtCalc" xml:space="preserve">
+    <value>Melee Prot:</value>
   </data>
 </root>

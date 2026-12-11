@@ -694,11 +694,59 @@ public sealed class BLREditLoadout : INotifyPropertyChanged
             return total;
         }
     }
-    public double ToxicProtection
+
+    /// <summary>
+    /// Calculates total elemental damage protection
+    /// </summary>
+    /// <param name="rawCoalescedMods">all protection modifiers</param>
+    /// <returns>Percent damage mitigation</returns>
+    public static double GetDamageProtection(double rawCoalescedMods)
+    {
+        double modAlpha = Math.Abs(rawCoalescedMods / 100.0);
+        double damageProt;
+        if (rawCoalescedMods > 0)
+        {
+            damageProt = BLREditWeapon.Lerp(1.0, 0.2, modAlpha);
+        }
+        else
+        {
+            damageProt = BLREditWeapon.Lerp(1.0, 1.8, modAlpha);
+        }
+        return (1.0 - damageProt) * 100.0;
+    }
+    public double ToxicDamageProtection
     {
         get
         {
-            return Math.Min(RawToxicProtection, 100.0);
+            return GetDamageProtection(RawToxicProtection);
+        }
+    }
+    public double IncendDamageProtection
+    {
+        get
+        {
+            return GetDamageProtection(RawIncendiaryProtection);
+        }
+    }
+    public double ExploDamageProtection
+    {
+        get
+        {
+            return GetDamageProtection(RawExplosiveProtection);
+        }
+    }
+    public double ElectroDamageProtection
+    {
+        get
+        {
+            return GetDamageProtection(RawElectroProtection);
+        }
+    }
+    public double MeleeDamageProtection
+    {
+        get
+        {
+            return GetDamageProtection(RawMeleeProtection);
         }
     }
     #endregion Properties
@@ -756,6 +804,17 @@ public sealed class BLREditLoadout : INotifyPropertyChanged
     private string? gearSlotsPercentageDisplay;
     public string GearSlotsPercentageDisplay { get { return gearSlotsPercentageDisplay ?? string.Empty; } private set { gearSlotsPercentageDisplay = value; OnPropertyChanged(); } }
 
+    private string? toxicProtCalcDisplay;
+    public string ToxicProtCalcDisplay { get { return toxicProtCalcDisplay ?? string.Empty; } private set { toxicProtCalcDisplay = value; OnPropertyChanged(); } }
+    private string? incendProtCalcDisplay;
+    public string IncendProtCalcDisplay { get { return incendProtCalcDisplay ?? string.Empty; } private set { incendProtCalcDisplay = value; OnPropertyChanged(); } }
+    private string? exploProtCalcDisplay;
+    public string ExploProtCalcDisplay { get { return exploProtCalcDisplay ?? string.Empty; } private set { exploProtCalcDisplay = value; OnPropertyChanged(); } }
+    private string? electroProtCalcDisplay;
+    public string ElectroProtCalcDisplay { get { return electroProtCalcDisplay ?? string.Empty; } private set { electroProtCalcDisplay = value; OnPropertyChanged(); } }
+    private string? meleeProtCalcDisplay;
+    public string MeleeProtCalcDisplay { get { return meleeProtCalcDisplay ?? string.Empty; } private set { meleeProtCalcDisplay = value; OnPropertyChanged(); } }
+
     #endregion DisplayProperties
 
     #region GerSlots
@@ -805,6 +864,12 @@ public sealed class BLREditLoadout : INotifyPropertyChanged
         HRVDurationPercentageDisplay = (HRVDuration - 70).ToString("0.0", CultureInfo.InvariantCulture) + "u";
         HRVRechargePercentageDisplay = (HRVRechargeRate - 6.6).ToString("0.0", CultureInfo.InvariantCulture) + "u/s";
         GearSlotsPercentageDisplay = (GearSlots - 2).ToString("0", CultureInfo.InvariantCulture);
+
+        ToxicProtCalcDisplay = ToxicDamageProtection.ToString("0.0", CultureInfo.InvariantCulture) + '%';
+        IncendProtCalcDisplay = IncendDamageProtection.ToString("0.0", CultureInfo.InvariantCulture) + '%';
+        ExploProtCalcDisplay = ExploDamageProtection.ToString("0.0", CultureInfo.InvariantCulture) + '%';
+        ElectroProtCalcDisplay = ElectroDamageProtection.ToString("0.0", CultureInfo.InvariantCulture) + '%';
+        MeleeProtCalcDisplay = MeleeDamageProtection.ToString("0.0", CultureInfo.InvariantCulture) + '%';
     }
 
     public void SetLoadout(IBLRLoadout? loadout, bool registerReadBackEvent = false)

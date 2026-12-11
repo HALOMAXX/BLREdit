@@ -6,7 +6,7 @@
              xmlns:p="clr-namespace:BLREdit.Properties"
              xmlns:local="clr-namespace:BLREdit.UI.Controls"
              xmlns:views="clr-namespace:BLREdit.UI.Views"
-             d:DataContext="{d:DesignInstance Type=views:BLRLoadout}"
+             d:DataContext="{d:DesignInstance Type=views:BLREditLoadout}"
              mc:Ignorable="d">
     <Grid x:Name="ExtraControlGrid" Border.MouseUp="Grid_MouseUp" IsHitTestVisible="True">
         <Label Content="{x:Static p:Resources.lbl_Taunt}" Style="{StaticResource DescriptorLabel}"/>
@@ -77,17 +77,17 @@
         <Border DataContext="{Binding Path=AnnouncerVoice}" Height="130" Width="130" Margin="0,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" AllowDrop="True">
             <Image HorizontalAlignment="Left" Source="{Binding Path=Image.IconFileInfo.FullName}" VerticalAlignment="Top" Stretch="Fill" ToolTip="{Binding Path=DisplayTooltip}"/>
         </Border>
-        <Label Content="{Binding Path=AnnouncerVoice.DisplayName}" Margin="0,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <Label Content="{Binding Path=AnnouncerVoice.DisplayName}" Margin="0,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource DescriptorLabel}"/>
         
         <Border DataContext="{Binding Path=PlayerVoice}" Height="130" Width="130" Margin="130,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" AllowDrop="True">
             <Image HorizontalAlignment="Left" Source="{Binding Path=Image.IconFileInfo.FullName}" VerticalAlignment="Top" Stretch="Fill" ToolTip="{Binding Path=DisplayTooltip}"/>
         </Border>
-        <Label Content="{Binding Path=PlayerVoice.DisplayName}" Margin="130,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <Label Content="{Binding Path=PlayerVoice.DisplayName}" Margin="130,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource DescriptorLabel}"/>
         
         <Border DataContext="{Binding Path=Title}" Height="130" Width="130" Margin="260,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" AllowDrop="True">
             <Image HorizontalAlignment="Left" Source="{Binding Path=Image.IconFileInfo.FullName}" VerticalAlignment="Top" Stretch="Fill" ToolTip="{Binding Path=DisplayTooltip}"/>
         </Border>
-        <Label Content="{Binding Path=Title.DisplayName}" Margin="260,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <Label Content="{Binding Path=Title.DisplayName}" Margin="260,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource DescriptorLabel}"/>
 
         <Button Name="RandomizeVoices" Content="Randomize" Click="RandomizeVoices_Click" Width="128" Height="28" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="260,1082,0,0"/>
 

@@ -256,6 +256,11 @@ public static class ImportSystem
                                 desc = Resources.lbl_IncendiaryProtection;
                                 value = item.PawnModifiers?.IncendiaryProtection ?? 0;
                                 break;
+                            case 30355:
+                                prop = nameof(item.ToxicProtection);
+                                desc = Resources.lbl_ToxicProtection;
+                                value = item.PawnModifiers?.ToxicProtection ?? 0;
+                                break;
                         }
 
                         item.DisplayStat1 = FormatDisplayStat(nameof(item.Health), Resources.lbl_Health, health, StatDisplayModifiers.Normal, "0", "%");

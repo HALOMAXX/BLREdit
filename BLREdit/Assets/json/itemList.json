@@ -12553,7 +12553,8 @@
         "ScopeInTime": 0.45,
         "EnableScope": true,
         "Zoom": 2.7
-      }
+      },
+      "Reticle": "t_Reticals_RedVision_128x128"
     },
     {
       "LMID": 19,
@@ -12598,7 +12599,8 @@
         "ScopeInTime": 0.3,
         "EnableScope": true,
         "Zoom": 1.7
-      }
+      },
+      "Reticle": "t_Reticals_AssultScope_128x128"
     },
     {
       "LMID": 21,
@@ -12643,7 +12645,8 @@
       },
       "WikiStats": {
         "Zoom": 0.7
-      }
+      },
+      "Reticle": "t_Reticals_Optic03_128x128"
     },
     {
       "LMID": 22,
@@ -12688,7 +12691,8 @@
         "ScopeInTime": 0.25,
         "EnableScope": true,
         "Zoom": 2.7
-      }
+      },
+      "Reticle": "t_Reticals_Optic13_128x128"
     },
     {
       "LMID": 20,
@@ -12733,7 +12737,8 @@
         "ScopeInTime": 0.25,
         "EnableScope": true,
         "Zoom": 0.7
-      }
+      },
+      "Reticle": "t_Reticals_RLAA_128x128"
     },
     {
       "LMID": 0,
@@ -12776,7 +12781,8 @@
       "WeaponModifiers": {
         "Rating": 2.0
       },
-      "WikiStats": {}
+      "WikiStats": {},
+      "Reticle": "t_Reticals_Optic02_128x128"
     },
     {
       "LMID": 1,
@@ -12821,7 +12827,8 @@
         "ScopeInTime": 0.385,
         "EnableScope": true,
         "Zoom": 2.6
-      }
+      },
+      "Reticle": "t_Reticals_Optic01_128x128"
     },
     {
       "LMID": 10,
@@ -12864,7 +12871,8 @@
       },
       "WikiStats": {
         "Zoom": 1.7
-      }
+      },
+      "Reticle": "t_Reticals_Optic10_128x128"
     },
     {
       "LMID": 12,
@@ -12907,7 +12915,8 @@
       "WeaponModifiers": {
         "Rating": 3.0
       },
-      "WikiStats": {}
+      "WikiStats": {},
+      "Reticle": "t_Reticals_Optic09_128x128"
     },
     {
       "DescriptorName": "Holo",
@@ -12916,7 +12925,9 @@
       "UID": 45012,
       "ValidFor": [
         -1
-      ]
+      ],
+      "WikiStats": {},
+      "Reticle": "t_Reticals_Optic02_128x128"
     },
     {
       "LMID": 13,
@@ -12959,7 +12970,8 @@
       },
       "WikiStats": {
         "Zoom": 2.6
-      }
+      },
+      "Reticle": "t_Reticals_Optic13_128x128"
     },
     {
       "LMID": 14,
@@ -13004,7 +13016,8 @@
       },
       "WikiStats": {
         "Zoom": 0.5
-      }
+      },
+      "Reticle": "t_Reticals_Optic14_128x128"
     },
     {
       "LMID": 15,
@@ -13049,7 +13062,8 @@
         "ScopeInTime": 0.35,
         "EnableScope": true,
         "Zoom": 4.7
-      }
+      },
+      "Reticle": "t_Reticals_Optic15_128x128"
     },
     {
       "LMID": 16,
@@ -13092,7 +13106,8 @@
       "WeaponModifiers": {
         "Rating": 9.0
       },
-      "WikiStats": {}
+      "WikiStats": {},
+      "Reticle": "t_Reticals_Optic05_128x128"
     },
     {
       "LMID": 17,
@@ -13137,7 +13152,8 @@
       },
       "WikiStats": {
         "Zoom": 0.7
-      }
+      },
+      "Reticle": "t_Reticals_Optic03_128x128"
     },
     {
       "LMID": 2,
@@ -13182,7 +13198,8 @@
         "ScopeInTime": 0.28,
         "EnableScope": true,
         "Zoom": 1.7
-      }
+      },
+      "Reticle": "t_Reticals_Optic02_128x128"
     },
     {
       "LMID": 3,
@@ -13225,7 +13242,8 @@
       },
       "WikiStats": {
         "Zoom": 1.2
-      }
+      },
+      "Reticle": "t_Reticals_Optic03_128x128"
     },
     {
       "LMID": 4,
@@ -13270,7 +13288,8 @@
         "ScopeInTime": 0.3,
         "EnableScope": true,
         "Zoom": 2.7
-      }
+      },
+      "Reticle": "t_Reticals_RedVision_128x128"
     },
     {
       "LMID": 5,
@@ -13315,7 +13334,8 @@
         "ScopeInTime": 0.105,
         "EnableScope": true,
         "Zoom": 1.7
-      }
+      },
+      "Reticle": "t_Reticals_Optic05_128x128"
     },
     {
       "LMID": 6,
@@ -13360,7 +13380,8 @@
       },
       "WikiStats": {
         "Zoom": 0.3
-      }
+      },
+      "Reticle": "t_Reticals_HoloGrn_128x128"
     },
     {
       "LMID": 7,
@@ -13405,7 +13426,8 @@
         "ScopeInTime": 0.37,
         "EnableScope": true,
         "Zoom": 3.1
-      }
+      },
+      "Reticle": "t_Reticals_Optic13_128x128"
     },
     {
       "LMID": 8,
@@ -13450,7 +13472,8 @@
         "ScopeInTime": 0.35,
         "EnableScope": true,
         "Zoom": 2.7
-      }
+      },
+      "Reticle": "t_Reticals_AssultScope_128x128"
     },
     {
       "LMID": 9,
@@ -13493,7 +13516,8 @@
       "WeaponModifiers": {
         "Rating": 1.0
       },
-      "WikiStats": {}
+      "WikiStats": {},
+      "Reticle": "t_Reticals_Optic09_128x128"
     },
     {
       "LMID": 11,
@@ -13510,7 +13534,9 @@
         40015,
         40021,
         40028
-      ]
+      ],
+      "WikiStats": {},
+      "Reticle": ""
     },
     {
       "LMID": 23,
@@ -13552,7 +13578,9 @@
       ],
       "WeaponModifiers": {
         "Rating": 1.0
-      }
+      },
+      "WikiStats": {},
+      "Reticle": "t_Reticals_Optic09_128x128"
     }
   ],
   "stocks": [
