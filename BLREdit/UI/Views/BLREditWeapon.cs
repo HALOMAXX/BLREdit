@@ -113,7 +113,10 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         if (!UndoRedoSystem.CurrentlyBlockedEvents.Value.HasFlag(BlockEvents.SetValueTest))
         {
             var receiver = GetValueOf(nameof(Receiver));
-            if (value is null && (Loadout?.IsAdvanced.IsNot ?? false)) value = MagiCowsWeapon.GetDefaultSetupOfReceiver(receiver)?.GetItemByType(propAndAttri.Item2.ItemType) ?? null;
+            // a crash relating to scope previews happened when fully removing a scope item in advanced mode, so i am disallowing that for now
+            // the foxicon crash was related to something i did when adding the new reticle previews, but fixing it this way might be preferable anyway as i dont see much upsides to allowing full item removal bypassing "no X mod" mods
+            //if (value is null && (Loadout?.IsAdvanced.IsNot ?? false)) value = MagiCowsWeapon.GetDefaultSetupOfReceiver(receiver)?.GetItemByType(propAndAttri.Item2.ItemType) ?? null;
+            if (value is null) value = MagiCowsWeapon.GetDefaultSetupOfReceiver(receiver)?.GetItemByType(propAndAttri.Item2.ItemType) ?? null;
             if (value is not null && (!value.IsValidFor(receiver, Loadout?.IsAdvanced.Is ?? false) || !propAndAttri.Item2.ItemType.Contains(value.Category)))
             { return; }
             bool isValid = BLREditItem.IsValidFor(value, receiver, false);
@@ -1034,7 +1037,14 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         WeaponDescriptorPart1 = CompareItemDescriptor1(Barrel, Magazine);
         WeaponDescriptorPart2 = CompareItemDescriptor2(Stock, Muzzle, Scope);
         WeaponDescriptorPart3 = Receiver.SelectDescriptorName(TotalRatingPoints);
-        WeaponDescriptor = WeaponDescriptorPart1 + ' ' + WeaponDescriptorPart2 + ' ' + WeaponDescriptorPart3;
+        if (Loadout?.IsAdvanced.Is ?? false)
+        {
+            WeaponDescriptor = WeaponDescriptorPart1 + ' ' + WeaponDescriptorPart2 + ' ' + WeaponDescriptorPart3 + " (" + TotalRatingPoints.ToString("0", IFormatStat) + ")";
+        }
+        else
+        {
+            WeaponDescriptor = WeaponDescriptorPart1 + ' ' + WeaponDescriptorPart2 + ' ' + WeaponDescriptorPart3;
+        }
         FriendlyReceiverName = Receiver.Name ?? "Empty";
 
         CreateDisplayProperties();
@@ -1592,13 +1602,13 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                 multiplier = (receiver?.WeaponStats?.RecoilZoomMultiplier ?? 0.5) * 0.8; // NOTE: the 0.8 zoom multiply did not exist in preparity
             }
 
-            double accumExponent = receiver?.WeaponStats?.RecoilAccumulation ?? 0;
+            double accumExponent = receiver?.WeaponStats?.RecoilAccumulation ?? 1.0;
             if (accumExponent > 1.0)
             {
-                accumExponent = ((accumExponent - 1.0) * (receiver?.WeaponStats?.RecoilAccumulationMultiplier ?? 0)) + 1.0;
+                accumExponent = ((accumExponent - 1.0) * (receiver?.WeaponStats?.RecoilAccumulationMultiplier ?? 0.95)) + 1.0;
             }
 
-            double averageShotCount = Math.Min(receiver?.WeaponStats?.MagSize ?? 0, 15.0);
+            double averageShotCount = Math.Min(receiver?.WeaponStats?.MagSize ?? 1, 15.0);
             Vector3 averageRecoil = new(0, 0, 0);
 
             for (int shot = 1; shot <= averageShotCount; shot++)
@@ -1608,8 +1618,8 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                     // in the recoil, recoil vector is actually a multiplier on a random X and Y value in the -0.5/0.5 and roughly 0.0/0.3535 range respectively
                     // NOTE: in preparity, the order of operations for the raw offset go (RandXY + RecoilVectorOffset[]) * RecoilSizeVector
                     // NOTE: in parity, the order of operations for the raw offset go (RandXY * RecoilSizeVector) + RecoilVectorOffset[]
-                    X = (receiver?.WeaponStats?.RecoilVector.X ?? 0) * (receiver?.WeaponStats?.RecoilVectorMultiplier.X ?? 0) * (float)randX,
-                    Y = (receiver?.WeaponStats?.RecoilVector.Y ?? 0) * (receiver?.WeaponStats?.RecoilVectorMultiplier.Y ?? 0) * (float)randY
+                    X = (receiver?.WeaponStats?.RecoilVector.X ?? 0.5f) * (receiver?.WeaponStats?.RecoilVectorMultiplier.X ?? 0.0f) * (float)randX,
+                    Y = (receiver?.WeaponStats?.RecoilVector.Y ?? 1.0f) * (receiver?.WeaponStats?.RecoilVectorMultiplier.Y ?? 1.2f) * (float)randY
                 };
 
                 // TODO: RecoilVectorOffset[]
@@ -1619,8 +1629,8 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                 {
                     adjustedShot = 1.0 + (Math.Floor(adjustedShot) / Math.Max(receiver?.WeaponStats?.Burst ?? 0,1.0));
                 }
-                double previousMultiplier = (receiver?.WeaponStats?.RecoilSize ?? 0) * Math.Pow(adjustedShot - 1.0, accumExponent);
-                double currentMultiplier = (receiver?.WeaponStats?.RecoilSize ?? 0) * Math.Pow(adjustedShot + 0.0, accumExponent);
+                double previousMultiplier = (receiver?.WeaponStats?.RecoilSize ?? 0.1) * Math.Pow(adjustedShot - 1.0, accumExponent);
+                double currentMultiplier = (receiver?.WeaponStats?.RecoilSize ?? 0.1) * Math.Pow(adjustedShot + 0.0, accumExponent);
                 double deltaRecoil = currentMultiplier - previousMultiplier;
                 double totalRecoil = multiplier * deltaRecoil;
                 newRecoil *= (float)totalRecoil * (float)recoilModifier;
@@ -1635,9 +1645,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             {
                 averageRecoil /= (float)averageShotCount;
             }
-            if ((receiver?.WeaponStats?.ROF ?? 0) > 0 && (receiver?.WeaponStats?.ApplyTime ?? 0) > 60 / (receiver?.WeaponStats?.ROF ?? 600))
+            if ((receiver?.WeaponStats?.ROF ?? 600) > 0 && (receiver?.WeaponStats?.ApplyTime ?? 0.0) > 60 / (receiver?.WeaponStats?.ROF ?? 600))
             {
-                averageRecoil *= (float)(60 / ((receiver?.WeaponStats?.ROF ?? 600) * (receiver?.WeaponStats?.ApplyTime ?? 0)));
+                averageRecoil *= (float)(60 / ((receiver?.WeaponStats?.ROF ?? 600) * (receiver?.WeaponStats?.ApplyTime ?? 0.0)));
             }
             double recoil = averageRecoil.Length();
             recoil *= Rad2Deg;
@@ -1646,7 +1656,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         }
         else
         {
-            double recoil = (receiver?.WeaponStats?.RecoilSize ?? 0);
+            double recoil = (receiver?.WeaponStats?.RecoilSize ?? 0.1);
             recoil *= Rad2Deg;
             return recoil;
         }

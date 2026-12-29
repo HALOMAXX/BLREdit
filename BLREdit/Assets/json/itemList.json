@@ -13535,6 +13535,9 @@
         40021,
         40028
       ],
+      "WeaponModifiers": {
+        "Rating": 0.0
+      },
       "WikiStats": {},
       "Reticle": ""
     },

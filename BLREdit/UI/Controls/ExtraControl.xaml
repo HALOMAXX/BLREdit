@@ -42,8 +42,8 @@
             <Image HorizontalAlignment="Left" Source="{Binding Path=Image.IconFileInfo.FullName}" VerticalAlignment="Top" Stretch="Fill" ToolTip="{Binding Path=DisplayTooltip}"/>
         </Border>
 
-        <Label Margin="0,690,0,0" Content="Emblem, Title, Voice Packs:" Style="{StaticResource DescriptorLabel}"/>
-        <Button Name="RandomizeEmblem" Content="Randomize" Click="RandomizeEmblem_Click" Width="128" Height="28" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="148,692,0,0"/>
+        <Label Margin="0,690,0,0" Content="Emblem:" Style="{StaticResource DescriptorLabel}"/>
+        <Button Name="RandomizeEmblem" Content="Randomize" Click="RandomizeEmblem_Click" Width="128" Height="28" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="58,692,0,0"/>
         <Border DataContext="{Binding Path=EmblemBackground}" Height="130" Width="130" Margin="0,720,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" AllowDrop="True">
             <Image HorizontalAlignment="Left" Source="{Binding Path=Image.IconFileInfo.FullName}" VerticalAlignment="Top" Stretch="Fill" ToolTip="{Binding Path=DisplayTooltip}"/>
         </Border>
@@ -89,6 +89,7 @@
         </Border>
         <Label Content="{Binding Path=Title.DisplayName}" Margin="260,1110,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource DescriptorLabel}"/>
 
+        <Label Margin="260,895,0,0" Content="Voice Packs, Titles:" Width="128" Height="24" Style="{StaticResource DescriptorLabel}"/>
         <Button Name="RandomizeVoices" Content="Randomize" Click="RandomizeVoices_Click" Width="128" Height="28" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="260,1082,0,0"/>
 
         <Grid Width="130" Margin="260,850,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
