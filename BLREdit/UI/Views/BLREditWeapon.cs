@@ -330,6 +330,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     private static readonly IFormatProvider IFormatStat = CultureInfo.InvariantCulture;
 
     #region Properties
+    /// <summary>
+    /// Accumulated Accuracy mods
+    /// </summary>
     public double AccuracyPercentage
     {
         get
@@ -345,6 +348,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated Ammo mods
+    /// </summary>
     public double AdditionalAmmo
     {
         get
@@ -360,6 +366,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated Damage mods
+    /// </summary>
     public double DamagePercentage
     {
         get
@@ -399,6 +408,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated MovementSpeed mods
+    /// </summary>
     public double MovementSpeedPercentage
     {
         get
@@ -414,6 +426,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated Range mods
+    /// </summary>
     public double RangePercentage
     {
         get
@@ -429,6 +444,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated RateOfFire mods
+    /// </summary>
     public double RateOfFirePercentage
     {
         get
@@ -444,6 +462,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated Rating mods
+    /// </summary>
     public double TotalRatingPoints
     {
         get
@@ -459,6 +480,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated Recoil mods
+    /// </summary>
     public double RecoilPercentage
     {
         get
@@ -474,6 +498,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated ReloadSpeed mods
+    /// </summary>
     public double ReloadSpeedPercentage
     {
         get
@@ -489,6 +516,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
+    /// <summary>
+    /// Accumulated SwitchWeaponSpeed mods
+    /// </summary>
     public double SwitchWeaponSpeedPercentage
     {
         get
@@ -501,21 +531,6 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             if (Stock?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Stock?.WeaponModifiers?.SwitchWeaponSpeed ?? 0;
             if (Scope?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Scope?.WeaponModifiers?.SwitchWeaponSpeed ?? 0;
             if (Grip?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Grip?.WeaponModifiers?.SwitchWeaponSpeed ?? 0;
-            return total;
-        }
-    }
-    public double WeaponWeightPercentage
-    {
-        get
-        {
-            double total = 0;
-            total += Receiver?.WeaponModifiers?.WeaponWeight ?? 0;
-            if (Barrel?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Barrel?.WeaponModifiers?.WeaponWeight ?? 0;
-            if (Magazine?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Magazine?.WeaponModifiers?.WeaponWeight ?? 0;
-            if (Muzzle?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Muzzle?.WeaponModifiers?.WeaponWeight ?? 0;
-            if (Stock?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Stock?.WeaponModifiers?.WeaponWeight ?? 0;
-            if (Scope?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Scope?.WeaponModifiers?.WeaponWeight ?? 0;
-            if (Grip?.IsValidFor(Receiver, Loadout?.IsAdvanced.Is ?? false) ?? false) total += Grip?.WeaponModifiers?.WeaponWeight ?? 0;
             return total;
         }
     }
@@ -588,7 +603,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return total;
         }
     }
-
+    /// <summary>
+    /// Ratio of vertical recoil for advanced info
+    /// </summary>
     public double VerticalRecoilRatio
     {
         get
@@ -609,7 +626,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return 1.0;
         }
     }
-
+    /// <summary>
+    /// Recovery time of recoil in seconds
+    /// </summary>
     public double RecoilRecoveryTime
     {
         get
@@ -622,27 +641,49 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                 }
                 return 60 / Receiver.WeaponStats.ROF;
             }
-            return 0;
+            return 0.0;
         }
     }
-
+    /// <summary>
+    /// Apply time of recoil in seconds
+    /// </summary>
+    public double RecoilApplyTime
+    {
+        get
+        {
+            if (Receiver != null && Receiver.WeaponStats != null)
+            {
+                if (Receiver.WeaponStats.ApplyTime > 0)
+                {
+                    return Receiver.WeaponStats.ApplyTime;
+                }
+                return 60 / Receiver.WeaponStats.ROF;
+            }
+            return 0.0;
+        }
+    }
+    /// <summary>
+    /// Recoil accumulation exponent
+    /// </summary>
     public double RecoilAccumulation
     {
         get
         {
             if (Receiver != null && Receiver.WeaponStats != null)
             {
-                double accumExponent = Receiver?.WeaponStats?.RecoilAccumulation ?? 0;
+                double accumExponent = Receiver?.WeaponStats?.RecoilAccumulation ?? 1.0;
                 if (accumExponent > 1)
                 {
-                    accumExponent = (accumExponent - 1.0) * (Receiver?.WeaponStats?.RecoilAccumulationMultiplier ?? 0) + 1.0;
+                    accumExponent = (accumExponent - 1.0) * (Receiver?.WeaponStats?.RecoilAccumulationMultiplier ?? 0.95) + 1.0;
                 }
                 return accumExponent;
             }
-            return 1;
+            return 1.0;
         }
     }
-
+    /// <summary>
+    /// RateOfFire when scoped in, only the Snub uses this
+    /// </summary>
     public double ZoomRateOfFire
     {
         get
@@ -655,10 +696,12 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                 }
                 return Receiver.WeaponStats.ROF * CockRateMultiplier;
             }
-            return 0;
+            return 600;
         }
     }
-
+    /// <summary>
+    /// Chance of SpreadCenter multiply
+    /// </summary>
     public double SpreadCenterWeight
     {
         get
@@ -666,7 +709,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return Receiver?.WeaponStats?.SpreadCenterWeight ?? 0;
         }
     }
-
+    /// <summary>
+    /// Spread multiplier when a random float between 0-1 is less than SpreadCenterWeight
+    /// </summary>
     public double SpreadCenter
     {
         get
@@ -674,6 +719,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return Receiver?.WeaponStats?.SpreadCenter ?? 0;
         }
     }
+    /// <summary>
+    /// Amount of shotgun pellets in a shot
+    /// </summary>
     public double FragmentsPerShell
     {
         get
@@ -681,6 +729,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return Receiver?.WeaponStats?.FragmentsPerShell ?? 0;
         }
     }
+    /// <summary>
+    /// Pellet spread
+    /// </summary>
     public double FragmentSpread
     {
         get
@@ -688,6 +739,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return Receiver?.WeaponStats?.FragmentSpread ?? 0;
         }
     }
+    /// <summary>
+    /// Spread multiplier when crouching
+    /// </summary>
     public double SpreadCrouchMultiplier
     {
         get
@@ -695,6 +749,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return Receiver?.WeaponStats?.CrouchSpreadMultiplier ?? 0;
         }
     }
+    /// <summary>
+    /// Spread multiplier when jumping
+    /// </summary>
     public double SpreadJumpMultiplier
     {
         get
@@ -857,6 +914,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
 
     private string? recoilRecoveryTimeDisplay;
     public string RecoilRecoveryTimeDisplay { get { return recoilRecoveryTimeDisplay ?? string.Empty; } private set { recoilRecoveryTimeDisplay = value; OnPropertyChanged(); } }
+
+    private string? recoilApplyTimeDisplay;
+    public string RecoilApplyTimeDisplay { get { return recoilApplyTimeDisplay ?? string.Empty; } private set { recoilApplyTimeDisplay = value; OnPropertyChanged(); } }
 
     private string? recoilAccumulationDisplay;
     public string RecoilAccumulationDisplay { get { return recoilAccumulationDisplay ?? string.Empty; } private set { recoilAccumulationDisplay = value; OnPropertyChanged(); } }
@@ -1032,7 +1092,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         ModifiedShortReloadSpeed = CalculateReloadTime(Receiver, Magazine, RawReloadSpeed, true, ReloadMultiplier);
         double BarrelStockMovementSpeed = Barrel?.WeaponModifiers?.MovementSpeed ?? 0;
         BarrelStockMovementSpeed += Stock?.WeaponModifiers?.MovementSpeed ?? 0;
-        ModifiedScopeInTime = CalculateScopeInTime(Receiver, Scope, BarrelStockMovementSpeed, RawScopeInTime, ScopeEnabled);
+        ModifiedScopeInTime = CalculateScopeInTime(Receiver, BarrelStockMovementSpeed, RawScopeInTime, ScopeEnabled);
         (SpreadWhileADS, SpreadWhileStanding, SpreadWhileMoving) = CalculateSpread(Receiver, AccuracyPercentage, BarrelStockMovementSpeed, Magazine, Ammo, DamagePercentage);
         WeaponDescriptorPart1 = CompareItemDescriptor1(Barrel, Magazine);
         WeaponDescriptorPart2 = CompareItemDescriptor2(Stock, Muzzle, Scope);
@@ -1054,6 +1114,11 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     {
         DamageDisplay = DamageClose.ToString("0", IFormatStat) + " / " + DamageFar.ToString("0", IFormatStat);
         RateOfFireDisplay = ModifiedRateOfFire.ToString("0", IFormatStat);
+        if ((Receiver != null) & (Receiver?.UID == 40021)) // snub
+        {
+            //RateOfFireDisplay = ModifiedRateOfFire.ToString("0", IFormatStat) + " / 200";
+            RateOfFireDisplay = ModifiedRateOfFire.ToString("0", IFormatStat) + " / " + ZoomRateOfFire.ToString("0", IFormatStat);
+        }
         AmmoDisplay = FinalAmmoMagazine.ToString("0", IFormatStat) + " / " + ModifiedAmmoReserve.ToString("0", IFormatStat);
         ReloadTimeDisplay = ModifiedShortReloadSpeed.ToString("0.00", IFormatStat) + 's'; // short reload
         //SwapDisplay = RawSwapRate.ToString("0.00", IFormatStat);
@@ -1082,6 +1147,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         SpreadCenterDisplay = SpreadCenter.ToString("0.00", IFormatStat);
         RecoilVerticalRatioDisplay = VerticalRecoilRatio.ToString("0.00", IFormatStat);
         RecoilRecoveryTimeDisplay = RecoilRecoveryTime.ToString("0.00", IFormatStat) + 's';
+        RecoilApplyTimeDisplay = RecoilApplyTime.ToString("0.00", IFormatStat) + 's';
         RecoilAccumulationDisplay = RecoilAccumulation.ToString("0.000", IFormatStat);
 
         DamagePercentageDisplay = DamagePercentage.ToString("0", IFormatStat) + '%';
@@ -1100,11 +1166,11 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     /// <returns>CockRateMultiplier</returns>
     public static double CalculateCockRate(BLREditItem receiver, double RecoilPercentage)
     {
-        if (receiver is null || receiver.WeaponStats is null) return 0;
+        if (receiver is null || receiver.WeaponStats is null) return 0.0;
         double allRecoil = Percentage(RecoilPercentage);
         double modAlpha = Math.Abs(allRecoil);
         double cockRate;
-        if (receiver.WeaponStats.ModificationRangeCockRate.Z != 0)
+        if (receiver.WeaponStats.ModificationRangeCockRate.Z != 0.0f)
         {
             if (allRecoil > 0)
             {
@@ -1135,12 +1201,12 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     /// <returns>calculated ReloadMultiplier</returns>
     public static double CalculateReloadRate(BLREditItem receiver, double ReloadSpeedPercentage, double RecoilPercentage)
     {
-        if (receiver is null || receiver.WeaponStats is null) return 0;
+        if (receiver is null || receiver.WeaponStats is null) return 0.0;
         double allReloadSpeed = ReloadSpeedPercentage / 100.0; // Reload speed is actually seemingly unclamped
         double allRecoil = Percentage(RecoilPercentage);
         double WeaponReloadRate = 1.0;
         double modAlpha;
-        if (receiver.WeaponStats.ModificationRangeReloadRate.Z > 0)
+        if (receiver.WeaponStats.ModificationRangeReloadRate.Z > 0.0f)
         {
             modAlpha = Math.Abs(allReloadSpeed);
             if (allReloadSpeed > 0)
@@ -1153,7 +1219,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             }
         }
 
-        if (receiver.WeaponStats.ModificationRangeRecoilReloadRate.Z == 1)
+        if (receiver.WeaponStats.ModificationRangeRecoilReloadRate.Z == 1.0f)
         {
             modAlpha = Math.Abs(allRecoil);
             if (allRecoil > 0)
@@ -1191,7 +1257,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             return 2.96;
         }
 
-        if (receiver is null || receiver.WeaponStats is null) return 0;
+        if (receiver is null || receiver.WeaponStats is null) return 0.0;
 
         if (receiver.UID == 40005 || receiver.UID == 40016) // Shotgun, SARK
         {
@@ -1214,7 +1280,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     /// <returns>calculated Movementspeed</returns>
     public static double CalculateMovementSpeed(BLREditItem receiver, double MovementSpeedPercentage)
     {
-        if (receiver is null || receiver.WeaponStats is null) return 0;
+        if (receiver is null || receiver.WeaponStats is null) return 0.0;
 
         double allMovementSpeed = MovementSpeedPercentage / 100.0; // Weapon modifier is uncapped, but coalesced mods to the pawn are capped
         double modAlpha = Math.Abs(allMovementSpeed);
@@ -1241,7 +1307,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     /// <returns>calculated Movementspeed</returns>
     public static double CalculatePawnMovementSpeed(BLREditItem receiver, BLREditLoadout? Loadout, double WeapSpeedPercentage)
     {
-        if (Loadout is null || receiver is null || receiver.WeaponStats is null) return 0;
+        if (Loadout is null || receiver is null || receiver.WeaponStats is null) return 0.0;
 
         double modAlpha = Math.Abs(WeapSpeedPercentage) / 100.0;
 
@@ -1255,10 +1321,10 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             weaponModifier = Lerp(receiver.WeaponStats.ModificationRangeMoveSpeed.Z, receiver.WeaponStats.ModificationRangeMoveSpeed.X, modAlpha);
         }
 
-        double combined = Math.Floor((Loadout.RawMoveSpeed * 0.9) + (weaponModifier * 0.667)); // Apparently percent of movement from gear is applied to weapons, and not percent of movement from weapons
-        double pawnAlpha = Math.Min(Math.Abs(combined), 100.0) / 100.0;
+        double combinedSpeed = Math.Floor((Loadout.RawMoveSpeed * 0.9) + (weaponModifier * 0.667)); // Apparently percent of movement from gear is applied to weapons, and not percent of movement from weapons
+        double pawnAlpha = Math.Min(Math.Abs(combinedSpeed), 100.0) / 100.0;
         double pawnSpeed;
-        if (combined > 0)
+        if (combinedSpeed > 0)
         {
             pawnSpeed = Lerp(765.0, 900.0, pawnAlpha);
         }
@@ -1276,14 +1342,15 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     /// <param name="receiver">Receiver</param>
     /// <param name="AccuracyPercentage">all raw Accuracy modifiers</param>
     /// <param name="BarrelStockMovementSpeed">Barrel and Stock raw MovmentSpeed modifiers</param>
+    /// <param name="DamagePercentage">all raw Damage modifiers</param>
     /// <returns></returns>
     public static (double ZoomSpread, double HipSpread, double MovmentSpread) CalculateSpread(BLREditItem receiver, double AccuracyPercentage, double BarrelStockMovementSpeed, BLREditItem? Magazine, BLREditItem? Ammo, double DamagePercentage)
     {
-        if (receiver is null || receiver.WeaponStats is null) return (0, 0, 0);
-        //double allMoveSpeed = Percentage(BarrelStockMovementSpeed); // Unused?
+        if (receiver is null || receiver.WeaponStats is null) return (0.0, 0.0, 0.0);
+        
         double allAccuracy = Percentage(AccuracyPercentage);
         double modAlpha = Math.Abs(allAccuracy);
-        double Rad2Deg = 180.0 / Math.PI; // The amount of these was annoying me, so it's converted only at the very end now
+        double Rad2Deg = 180.0 / Math.PI;
 
         double accuracyBaseModifier;
         double accuracyTABaseModifier;
@@ -1305,7 +1372,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             aimSpread = accuracyTABaseModifier;
         }
 
-        double damagealpha = Math.Abs(Percentage(DamagePercentage));
+        double damageAlpha = Math.Abs(Percentage(DamagePercentage));
         if (receiver.UID == 40007)
         {
             if (DamagePercentage > 0)
@@ -1314,11 +1381,11 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                 // Seemingly replaces TABaseSpread value in SingleActionBase
                 // Currently unused in 3.02 (but still exists)
                 // I do not currently know how this plays with MovementSpreadConstant or MovementSpreadMultiplier, though luckily we don't need to know yet
-                aimSpread = Lerp(receiver.WeaponStats.ModificationRangeDamageAccuracyRange.Z, receiver.WeaponStats.ModificationRangeDamageAccuracyRange.X, damagealpha);
+                aimSpread = Lerp(receiver.WeaponStats.ModificationRangeDamageAccuracyRange.Z, receiver.WeaponStats.ModificationRangeDamageAccuracyRange.X, damageAlpha);
             }
             else
             {
-                aimSpread = Lerp(receiver.WeaponStats.ModificationRangeDamageAccuracyRange.Z, receiver.WeaponStats.ModificationRangeDamageAccuracyRange.Y, damagealpha);
+                aimSpread = Lerp(receiver.WeaponStats.ModificationRangeDamageAccuracyRange.Z, receiver.WeaponStats.ModificationRangeDamageAccuracyRange.Y, damageAlpha);
             }
         }
 
@@ -1341,8 +1408,8 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         double moveSpread = (moveMultiplier + moveConstant);
 
         // Add FragmentSpread to result for guns that use it
-        // The normal spread values only affect the fragment scatter placement, the whole scatter is treated as a single shot that the spread moves
-        // FragmentSpread affects spread of the individual pellets inside the scatter
+        // The normal spread values only control the fragment scatter placement, the whole scatter is treated as a single shot that the spread moves
+        // FragmentSpread controls spread of the individual pellets inside the scatter
         if (receiver.UID == 40015) // BLP, only the scattershot uses FragmentSpread
         {
             if ((Magazine?.UID == 44177) || (Ammo?.UID == 90010)) {
@@ -1366,56 +1433,21 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         hipSpread *= Rad2Deg;
         moveSpread *= Rad2Deg;
 
-        // Average spread over multiple shots to account for random center weight multiplier
-        // (Currently unused)
-        // Can probably be heavily simplified
-        double[] averageSpread = [0, 0, 0];
-        double magSize = Math.Min(receiver.WeaponStats.MagSize, 15.0);
-        if (magSize <= 1)
-        {
-            magSize = receiver.WeaponStats.InitialMagazines + 1.0;
-        }
-        if (magSize > 0)
-        {
-            double averageShotCount = Math.Max(magSize, 5.0);
-            for (int shot = 1; shot <= averageShotCount; shot++)
-            {
-                if (shot > averageShotCount - averageShotCount * receiver.WeaponStats.SpreadCenterWeight)
-                {
-                    averageSpread[0] += aimSpread * receiver.WeaponStats.SpreadCenter;
-                    averageSpread[1] += hipSpread * receiver.WeaponStats.SpreadCenter;
-                    averageSpread[2] += moveSpread * receiver.WeaponStats.SpreadCenter;
-                }
-                else
-                {
-                    averageSpread[0] += aimSpread;
-                    averageSpread[1] += hipSpread;
-                    averageSpread[2] += moveSpread;
-                }
-            }
-            averageSpread[0] /= averageShotCount;
-            averageSpread[1] /= averageShotCount;
-            averageSpread[2] /= averageShotCount;
-        }
-
-        // Going back to using original spread values for now, until I change my mind again
-        // (realized averaging it would have made the advanced info spread center stuff hard to understand, being baked into the results, for those not knowing the original values)
         return (ZoomSpread: aimSpread,
                 HipSpread: hipSpread,
                 MovmentSpread: moveSpread);
     }
 
     /// <summary>
-    /// Calculates the ScopeInTime for Receiver and Scope
+    /// Calculates the ScopeInTime
     /// </summary>
     /// <param name="receiver">Receiver</param>
-    /// <param name="Scope">Scope</param>
     /// <param name="BarrelStockMovementSpeed">Barrel and Stock raw MovementSpeed modifier</param>
     /// <param name="RawScopeInTime">The raw ScopeInTime added by the equipped scope</param>
     /// <param name="isScopeEnabled">Whether it uses scope in times or not</param>
     /// <returns>The FOV scope transition time</returns>
 #pragma warning disable IDE0060 // Remove unused parameter
-    public static double CalculateScopeInTime(BLREditItem receiver, BLREditItem? Scope, double BarrelStockMovementSpeed, double RawScopeInTime, bool isScopeEnabled)
+    public static double CalculateScopeInTime(BLREditItem receiver, double BarrelStockMovementSpeed, double RawScopeInTime, bool isScopeEnabled)
 #pragma warning restore IDE0060 // Remove unused parameter
     {
         double allMovementSpeed = Clamp(BarrelStockMovementSpeed / 80.0, -1.0, 1.0);
@@ -1515,55 +1547,21 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
             sortedRange = 99999.0;
         }
 
-            return sortedRange;
+        return sortedRange;
     }
 
     /// <summary>
-    /// Calculates a clamped recoil offset based on accumulated recoil, expects newrecoil and vectors to be in URotation units
+    /// Calculates the fire interval
     /// </summary>
-    /// <param name="currentrecoil">Current accumulated recoil before offset</param>
-    /// <param name="newrecoil">Projected new recoil offset</param>
-    /// <param name="maxvector">Vector for maximum recoil (starting point)</param>
-    /// <param name="minvector">Vector for minimum recoil (ending point)</param>
-    /// <param name="minmult">Minimum recoil multiplier at minrecoil vector</param>
-    /// <param name="accuminfluence">Influence of accumulated recoil</param>
-    /// <returns>A new modified offset, scaled between min/max recoil towards minrecoilmultiplier</returns>
-    public static double ClampRecoilURot(double currentrecoil, double newrecoil, double maxvector, double minvector, double minmult, double accuminfluence)
+    /// <param name="firerate">Input firerate in Rounds Per Minute</param>
+    /// <returns>Fire interval in seconds</returns>
+    public static double GetFireInterval(double firerate)
     {
-        if (minmult == 1.0)
+        if (firerate > 0.0)
         {
-            return newrecoil;
+            return 60.0 / firerate;
         }
-
-#pragma warning disable IDE0059 // Unnecessary assignment of a value
-        double maxRatio = 1.0;
-        double baseDiff = 0.0;
-#pragma warning restore IDE0059 // Unnecessary assignment of a value
-
-        double modifiedCurRecoil = currentrecoil * accuminfluence;
-        double newRecoilOffset = newrecoil;
-        double projectedOffset = modifiedCurRecoil + newRecoilOffset;
-        double offsetDiff = Math.Abs(projectedOffset) - maxvector;
-
-        if (offsetDiff > 0 && newRecoilOffset > 0)
-        {
-            maxRatio = offsetDiff / (minvector - maxvector);
-            maxRatio = Lerp2(1.0, minmult, Math.Min(1.0, maxRatio));
-            if (Math.Abs(modifiedCurRecoil) < maxvector)
-            {
-                baseDiff = maxvector - Math.Abs(modifiedCurRecoil);
-                baseDiff *= Clamp(projectedOffset, -1.0, 1.0);
-            }
-            else
-            {
-                offsetDiff += (maxvector - Math.Abs(modifiedCurRecoil));
-                baseDiff = 0.0;
-            }
-            offsetDiff *= Clamp(newRecoilOffset, -1.0, 1.0);
-            newRecoilOffset = Math.Floor(baseDiff + (offsetDiff * maxRatio));
-        }
-
-        return Math.Floor(newRecoilOffset);
+        return 0.0;
     }
 
     /// <summary>
@@ -1576,7 +1574,6 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     public static double CalculateRecoil(BLREditItem receiver, double RecoilPercentage, bool isTightAim)
     {
         double Rad2Deg = 180.0 / Math.PI;
-        double Rad2URot = 10430.3783505;
 
         double allRecoil = Percentage(RecoilPercentage);
         double modAlpha = Math.Abs(allRecoil);
@@ -1584,22 +1581,28 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
         double recoilModifier;
         if (allRecoil > 0)
         {
-            recoilModifier = Lerp(receiver?.WeaponStats?.ModificationRangeRecoil.Z ?? 0, receiver?.WeaponStats?.ModificationRangeRecoil.Y ?? 0, modAlpha);
+            recoilModifier = Lerp(receiver?.WeaponStats?.ModificationRangeRecoil.Z ?? 0.0f, receiver?.WeaponStats?.ModificationRangeRecoil.Y ?? 0.0f, modAlpha);
         }
         else
         {
-            recoilModifier = Lerp(receiver?.WeaponStats?.ModificationRangeRecoil.Z ?? 0, receiver?.WeaponStats?.ModificationRangeRecoil.X ?? 0, modAlpha);
+            recoilModifier = Lerp(receiver?.WeaponStats?.ModificationRangeRecoil.Z ?? 0.0f, receiver?.WeaponStats?.ModificationRangeRecoil.X ?? 0.0f, modAlpha);
         }
 
         if ((receiver?.WeaponStats?.MagSize ?? 0) > 0)
         {
-            double randX = 0.25;                                            // 0.25 in place of X's Rand(0,1)-0.5
-            double randY = Math.Abs(Math.Sqrt(0.5 - (randX*randX)) * 0.25); // 0.25 in place of Y's Rand(0,1)-0.5
+            double recoilSize = receiver?.WeaponStats?.RecoilSize ?? 0.1;
+            double burstCount = receiver?.WeaponStats?.Burst ?? 0.0;
+            double rateOfFire = receiver?.WeaponStats?.ROF ?? 600.0;
+            double applyTime = Math.Min(GetFireInterval(rateOfFire), 0.3);
+            if ((receiver?.WeaponStats?.ApplyTime ?? 0.0) > 0.0)
+            {
+                applyTime = receiver?.WeaponStats?.ApplyTime ?? 0.0;
+            }
 
-            double multiplier = 1.0;
+            double zoomMultiplier = 1.0;
             if (isTightAim)
             {
-                multiplier = (receiver?.WeaponStats?.RecoilZoomMultiplier ?? 0.5) * 0.8; // NOTE: the 0.8 zoom multiply did not exist in preparity
+                zoomMultiplier = (receiver?.WeaponStats?.RecoilZoomMultiplier ?? 0.5) * 0.8; // NOTE: the 0.8 zoom multiply did not exist in preparity
             }
 
             double accumExponent = receiver?.WeaponStats?.RecoilAccumulation ?? 1.0;
@@ -1608,12 +1611,15 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                 accumExponent = ((accumExponent - 1.0) * (receiver?.WeaponStats?.RecoilAccumulationMultiplier ?? 0.95)) + 1.0;
             }
 
+            double randX = 0.25;                                                // 0.25 in place of X's Rand(0,1)-0.5
+            double randY = Math.Abs(Math.Sqrt(0.5 - (randX * randX)) * 0.25);   // 0.25 in place of Y's Rand(0,1)-0.5
+
             double averageShotCount = Math.Min(receiver?.WeaponStats?.MagSize ?? 1, 15.0);
-            Vector3 averageRecoil = new(0, 0, 0);
+            Vector3 averageRecoil = new(0.0f, 0.0f, 0.0f);
 
             for (int shot = 1; shot <= averageShotCount; shot++)
             {
-                Vector3 newRecoil = new(0, 0, 0)
+                Vector3 newRecoil = new(0.0f, 0.0f, 0.0f)
                 {
                     // in the recoil, recoil vector is actually a multiplier on a random X and Y value in the -0.5/0.5 and roughly 0.0/0.3535 range respectively
                     // NOTE: in preparity, the order of operations for the raw offset go (RandXY + RecoilVectorOffset[]) * RecoilSizeVector
@@ -1625,33 +1631,30 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
                 // TODO: RecoilVectorOffset[]
 
                 double adjustedShot = shot;
-                if (receiver?.WeaponStats?.Burst > 0)
+                if (burstCount > 0.0)
                 {
-                    adjustedShot = 1.0 + (Math.Floor(adjustedShot) / Math.Max(receiver?.WeaponStats?.Burst ?? 0,1.0));
+                    adjustedShot = 1.0 + (Math.Floor(adjustedShot) / burstCount);
                 }
-                double previousMultiplier = (receiver?.WeaponStats?.RecoilSize ?? 0.1) * Math.Pow(adjustedShot - 1.0, accumExponent);
-                double currentMultiplier = (receiver?.WeaponStats?.RecoilSize ?? 0.1) * Math.Pow(adjustedShot + 0.0, accumExponent);
+                double previousMultiplier = recoilSize * Math.Pow(adjustedShot - 1.0, accumExponent);
+                double currentMultiplier = recoilSize * Math.Pow(adjustedShot + 0.0, accumExponent);
                 double deltaRecoil = currentMultiplier - previousMultiplier;
-                double totalRecoil = multiplier * deltaRecoil;
+                double totalRecoil = zoomMultiplier * deltaRecoil;
                 newRecoil *= (float)totalRecoil * (float)recoilModifier;
 
-                double minRecoilMult = 0.9 + (receiver?.WeaponStats?.MinRecoilMultiplier ?? 0.1); // adding 0.9 to disable it for now
-                averageRecoil.Y += (float)ClampRecoilURot(averageRecoil.Y, newRecoil.Y * Rad2URot, (receiver?.WeaponStats?.MaxRecoilVector.Y ?? 0.04f) * Rad2URot, (receiver?.WeaponStats?.MinRecoilVector.Y ?? 0.16f) * Rad2URot, minRecoilMult, 1.0);
-                averageRecoil.X += (float)ClampRecoilURot(averageRecoil.X, newRecoil.X * Rad2URot, (receiver?.WeaponStats?.MaxRecoilVector.X ?? 0.025f) * Rad2URot, (receiver?.WeaponStats?.MinRecoilVector.X ?? 0.1f) * Rad2URot, minRecoilMult, 1.0);
+                averageRecoil.X += newRecoil.X;
+                averageRecoil.Y += newRecoil.Y;
             }
-            averageRecoil /= (float)Rad2URot; // convert back to radians from URotation
 
-            if (averageShotCount > 0)
+            if (averageShotCount > 0.0)
             {
                 averageRecoil /= (float)averageShotCount;
             }
-            if ((receiver?.WeaponStats?.ROF ?? 600) > 0 && (receiver?.WeaponStats?.ApplyTime ?? 0.0) > 60 / (receiver?.WeaponStats?.ROF ?? 600))
+            if (rateOfFire > 0.0 && applyTime > 60.0 / rateOfFire)
             {
-                averageRecoil *= (float)(60 / ((receiver?.WeaponStats?.ROF ?? 600) * (receiver?.WeaponStats?.ApplyTime ?? 0.0)));
+                averageRecoil *= (float)(60.0 / (rateOfFire * applyTime));
             }
             double recoil = averageRecoil.Length();
             recoil *= Rad2Deg;
-
             return recoil;
         }
         else
@@ -1698,7 +1701,7 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     public static double CalculateSortedDamage(BLREditItem receiver)
     {
         double baseDamage = receiver?.WeaponStats?.ModificationRangeDamage.Z ?? 0.0;
-        double minDamage = baseDamage * (receiver?.WeaponStats?.MaxRangeDamageMultiplier ?? 0.1d);
+        double minDamage = baseDamage * (receiver?.WeaponStats?.MaxRangeDamageMultiplier ?? 0.1);
 
         // Adding a small amount of the min damage at range to account for possible future cases of identical damages between receivers but differing range damage multipliers
         double sortedDamage = baseDamage + (Math.Round(minDamage + 0.00001, MidpointRounding.AwayFromZero) / 100.0);
@@ -1785,6 +1788,9 @@ public sealed class BLREditWeapon : INotifyPropertyChanged
     }
 
     static readonly Random rng = new();
+    /// <summary>
+    /// Randomizes weapon and attachments
+    /// </summary>
     public void Randomize()
     {
         var FilteredReceivers = ImportSystem.GetItemArrayOfType(IsPrimary ? ImportSystem.PRIMARY_CATEGORY : ImportSystem.SECONDARY_CATEGORY).Where(ItemFilters.PartialFilter).ToArray();
