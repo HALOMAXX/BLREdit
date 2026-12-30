@@ -41,7 +41,11 @@ namespace BLREdit.UI.Windows
                         break;
                 }
                 be.UpdateSource();
-                Keyboard.ClearFocus();
+                // temporary focus fix
+                if ((e.Key == Key.Enter) || (e.Key == Key.Escape))
+                {
+                    Keyboard.ClearFocus();
+                }
             }
         }
 
